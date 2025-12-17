@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Dex</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav>
+            <div class="logo">Wildlife Dex</div>
+            <div class="version">v0.1.0 Beta</div>
+        </nav>
+
+        <main id="main-content">
+            <!-- Hero Section -->
+            <section id="hero" class="view active">
+                <div class="icon-wrapper">
+                    <i data-lucide="leaf"></i>
+                </div>
+                <h1>Wildlife Dex</h1>
+                <p>Your digital field guide to North American mammals. Upload a photo to identify species instantly.</p>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload" class="view active">
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+
+                    <div id="upload-prompt">
+                        <div class="icon-wrapper secondary">
+                            <i data-lucide="upload"></i>
+                        </div>
+                        <h3>Click or drag image to upload</h3>
+                        <p class="subtext">Supports JPG, PNG, WEBP</p>
+                    </div>
+
+                    <div id="preview-container" class="hidden">
+                        <div class="image-wrapper">
+                            <img id="image-preview" src="" alt="Preview">
+                            <button id="clear-btn" class="icon-btn">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                        <button id="identify-btn" class="primary-btn">
+                            <i data-lucide="image"></i>
+                            Identify Animal
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulation Section -->
+            <section id="simulation" class="view hidden">
+                <div class="radar-container">
+                    <div class="radar-ring"></div>
+                    <div class="radar-sweep"></div>
+                    <div class="radar-icon">
+                        <i data-lucide="scan"></i>
+                    </div>
+                </div>
+                <h2>Analyzing Features...</h2>
+                <p>Comparing with North American mammal database</p>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result" class="view hidden">
+                <div class="result-card glass-panel">
+                    <div class="status-badge">
+                        <i data-lucide="check-circle-2"></i>
+                        Identification Complete
+                    </div>
+
+                    <div class="result-image">
+                        <img src="https://media.giphy.com/media/4Zo41lhzKt6iZ8xff9/giphy.gif" alt="Dancing Dog">
+                    </div>
+
+                    <div class="result-info">
+                        <h2>Canis lupus familiaris?</h2>
+                        <p class="simulation-text">"Backend not connected: Simulation Complete."</p>
+                    </div>
+
+                    <button id="reset-btn" class="text-btn">
+                        <i data-lucide="refresh-cw"></i>
+                        Identify Another Animal
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Wildlife Dex. Built for nature lovers.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
